@@ -17,7 +17,7 @@ jobs:
         run: python -m pyflakes verigate tests
       - name: Tests
         run: python -m pytest -q tests
-      - name: Demo (expected to fail the gate: the examples contain deliberate bugs)
+      - name: "Demo (expected to fail the gate: the examples contain deliberate bugs)"
         run: |
           verigate check examples/ai_generated.py --markdown demo.md || test $? -eq 1
           cat demo.md >> "$GITHUB_STEP_SUMMARY"
