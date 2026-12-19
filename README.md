@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <img alt="verigate: a CI gate for AI-written Python. Prove the code meets its contract. Prove the contract isn't vacuous." src="docs/banner-light.svg" width="100%">
+</picture>
+
 # verigate
 
 [![tests](https://github.com/AndrejAngelovski/verigate/actions/workflows/tests.yml/badge.svg)](https://github.com/AndrejAngelovski/verigate/actions/workflows/tests.yml)
