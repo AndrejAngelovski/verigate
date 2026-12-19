@@ -1,0 +1,25 @@
+# Example: run verigate as a gate on your own repository's pull requests.
+# Copy this file to `.github/workflows/verigate.yml` in your repository.
+name: verigate
+
+on:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # needed for --changed-since
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "verigate @ git+https://github.com/AndrejAngelovski/verigate"
+      - name: Check changed Python files against their contracts
+        run: |
+          verigate check --changed-since "origin/${{ github.base_ref }}" \
+            --markdown verigate.md --json verigate.json
+      - name: Post the report to the job summary
+        if: always()
+        run: test -f verigate.md && cat verigate.md >> "$GITHUB_STEP_SUMMARY" || true

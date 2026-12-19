@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: Lint
+        run: python -m pyflakes verigate tests
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Demo (expected to fail the gate: the examples contain deliberate bugs)
+        run: |
+          verigate check examples/ai_generated.py --markdown demo.md || test $? -eq 1
+          cat demo.md >> "$GITHUB_STEP_SUMMARY"
